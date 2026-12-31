@@ -175,8 +175,10 @@ public class ContactPickerFragment extends Fragment implements ContactPickerData
         mCustomHeaderViewPager = view.findViewById(R.id.contact_pager);
         mCustomHeaderViewPager.setViewHolders(viewHolders);
         mCustomHeaderViewPager.setViewPagerTabHeight(CustomHeaderViewPager.DEFAULT_TAB_STRIP_SIZE);
+        final int pickerBackground = UiUtils.usesBlackBackground(requireActivity())
+                ? R.color.window_background : R.color.contact_picker_background;
         mCustomHeaderViewPager.setBackgroundColor(getResources()
-                .getColor(R.color.contact_picker_background, requireActivity().getTheme()));
+                .getColor(pickerBackground, requireActivity().getTheme()));
 
         // The view pager defaults to the frequent contacts page.
         mCustomHeaderViewPager.setCurrentItem(0);

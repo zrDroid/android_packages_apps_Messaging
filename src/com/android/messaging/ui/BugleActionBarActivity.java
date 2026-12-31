@@ -69,6 +69,12 @@ public class BugleActionBarActivity extends AppCompatActivity implements ImeUtil
             return;
         }
 
+        // Force Dark maps an inherited light window to gray. Respect the native black palette
+        // without changing normal Dark Theme, Light Theme, or the accent colors.
+        if (UiUtils.usesBlackBackground(this)) {
+            getWindow().setBackgroundDrawableResource(R.color.window_background);
+        }
+
         mLastScreenHeight = getResources().getDisplayMetrics().heightPixels;
         LogUtil.v(LogUtil.BUGLE_TAG, this.getLocalClassName() + ".onCreate");
 

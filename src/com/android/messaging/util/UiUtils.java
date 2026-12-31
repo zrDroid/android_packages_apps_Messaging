@@ -166,6 +166,14 @@ public class UiUtils {
         view.addOnLayoutChangeListener(listener);
     }
 
+    /** Whether the native night palette resolves the app background to true black. */
+    public static boolean usesBlackBackground(final Context context) {
+        final int nightMode = context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        return nightMode == Configuration.UI_MODE_NIGHT_YES
+                && context.getColor(R.color.window_background) == Color.BLACK;
+    }
+
     public static boolean isLandscapeMode() {
         return Factory.get().getApplicationContext().getResources().getConfiguration().orientation
                 == Configuration.ORIENTATION_LANDSCAPE;
